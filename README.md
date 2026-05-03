@@ -43,4 +43,4 @@ npm run build
 - Calendar styles are customized to match the design requirements of the test task
 
 ## Demo
-[Live Demo](https://google.com)
+[Live Demo](https://juliacodes2063.github.io/join-calendar-test/)
