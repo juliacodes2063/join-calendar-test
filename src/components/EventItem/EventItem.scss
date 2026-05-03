@@ -1,0 +1,17 @@
+@use "../../styles/mixins";
+
+.event-item {
+  display: block;
+  overflow: hidden;
+  color: var(--color-white);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  @include mixins.compact-height {
+    font-size: 10px;
+    line-height: 1.15;
+  }
+}

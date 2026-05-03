@@ -1,0 +1,132 @@
+.header {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 0 0 56px;
+  min-width: 0;
+  min-height: 0;
+  grid-template-columns: 260px minmax(0, 1fr);
+  height: 56px;
+  box-shadow: 0 3px 10px rgb(54 52 78 / 8%);
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    padding: 0 34px;
+    color: var(--color-white);
+    background: var(--color-sidebar-active-bg);
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.34em;
+    text-transform: uppercase;
+  }
+
+  &__main {
+    display: flex;
+    min-width: 0;
+    height: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    padding: 0 30px;
+    background: var(--color-surface);
+  }
+  &__search {
+    display: flex;
+    width: min(100%, 520px);
+    align-items: center;
+    gap: 12px;
+    color: var(--color-header-icon);
+  }
+
+  &__search svg {
+    width: 21px;
+    height: 21px;
+    flex: 0 0 auto;
+  }
+
+  &__search input {
+    width: 100%;
+    border: 0;
+    outline: 0;
+    color: var(--color-header-text);
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+
+    & input::placeholder {
+      color: var(--color-header-text);
+      opacity: 1;
+    }
+  }
+
+  &__actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 18px;
+  }
+
+  &__icon-button {
+    position: relative;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    color: var(--color-header-muted);
+    background: transparent;
+
+    & svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    &--notified::after {
+      position: absolute;
+      top: 2px;
+      right: 3px;
+      width: 8px;
+      height: 8px;
+      border: 2px solid var(--color-white);
+      border-radius: 50%;
+      content: "";
+      background: var(--color-header-notification);
+    }
+  }
+
+  &__divider {
+    width: 1px;
+    height: 34px;
+    background: var(--color-header-divider);
+  }
+
+  &__user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-header-text);
+    background: transparent;
+    font-size: 14px;
+  }
+
+  &__chevron {
+    width: 18px;
+    height: 18px;
+    color: var(--color-header-muted);
+  }
+
+  &__avatar {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border-radius: 50%;
+    color: var(--color-white);
+    background: var(--color-text-heading);
+
+    & svg {
+      width: 20px;
+      height: 20px;
+    }
+  }
+}

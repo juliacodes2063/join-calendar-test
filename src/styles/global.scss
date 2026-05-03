@@ -1,0 +1,67 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  color: var(--color-text-primary);
+  background: var(--color-page-background);
+  --color-page-background: #f1f1f8;
+  --background-layout: #f2f2f8;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f3f4fa;
+  --color-surface-active: #f5f6fb;
+  --color-surface-hover: #fbfcff;
+  --color-border: #edf0f6;
+  --color-border-strong: #dedee8;
+  --color-input-border: #e5e5eb;
+  --color-text-primary: #514f66;
+  --color-text-heading: #4b4964;
+  --color-text-calendar: #5b5971;
+  --color-text-toolbar: #5a586d;
+  --color-text-control: #68677a;
+  --color-text-calendar-gutter: #4f4d62;
+  --color-text-strong: #3f3d51;
+  --color-text-muted: #aaa9b8;
+  --color-text-soft: #c8c6d0;
+  --color-text-lighter: #c9c8d4;
+  --color-accent: #4d83f1;
+  --color-current-time: #3d7df4;
+  --color-focus: #8d82ff;
+  --color-danger: #e16464;
+  --color-modal-border: #8c8aa0;
+  --color-sidebar-bg: #44425d;
+  --color-sidebar-active-bg: #3b3954;
+  --color-sidebar-text: #cbc9dc;
+  --color-sidebar-active-text: #f8f7ff;
+  --color-sidebar-active-icon: #9e95ff;
+  --color-sidebar-icon: #aaa7c0;
+  --color-header-icon: #b8b7c8;
+  --color-header-text: #555369;
+  --color-header-muted: #b4b2c4;
+  --color-header-divider: #e3e2eb;
+  --color-header-notification: #ffb74d;
+  --color-modal-title: #6d6b81;
+  --color-modal-close: #c8c7d1;
+  --color-modal-action: #6f6b9c;
+  --color-white: #ffffff;
+}
+
+body {
+  min-width: 320px;
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+}
+
+button {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+#root {
+  height: 100vh;
+}

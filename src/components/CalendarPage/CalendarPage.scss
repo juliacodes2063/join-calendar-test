@@ -1,0 +1,50 @@
+@use "../../styles/mixins";
+
+.calendar-page {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  width: min(100%, 1420px);
+  margin: 0 auto;
+  flex: 1;
+  flex-direction: column;
+
+  &__header {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 28px;
+  }
+
+  &__eyebrow {
+    display: none;
+  }
+
+  h1 {
+    margin: 0;
+    color: var(--color-text-heading);
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.15;
+  }
+
+  @include mixins.compact-height {
+    &__header {
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: 28px;
+    }
+  }
+
+  @include mixins.mobile {
+    &__header {
+      align-items: flex-start;
+      flex-direction: column;
+      margin-bottom: 18px;
+    }
+  }
+}

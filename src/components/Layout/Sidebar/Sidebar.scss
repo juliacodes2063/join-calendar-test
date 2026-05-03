@@ -1,0 +1,83 @@
+@use "../../../styles/mixins";
+
+.sidebar {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+  color: var(--color-sidebar-text);
+  background: var(--color-sidebar-bg);
+  overflow: hidden;
+
+  &__nav {
+    display: grid;
+    padding-top: 16px;
+    gap: 12px;
+  }
+
+  &__link {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-height: 54px;
+    padding: 0 24px;
+    color: inherit;
+    background: transparent;
+    font-size: 17px;
+    font-weight: 500;
+    text-decoration: none;
+    text-align: left;
+    transition:
+      background-color 160ms ease,
+      color 160ms ease;
+
+    &:hover,
+    &--active {
+      color: var(--color-sidebar-active-text);
+      background: var(--color-sidebar-active-bg);
+    }
+
+    &--active::before {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 6px;
+      content: "";
+      background: var(--color-focus);
+    }
+
+    &:hover .sidebar__icon,
+    &--active .sidebar__icon {
+      color: var(--color-sidebar-active-icon);
+    }
+  }
+
+  &__icon {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    color: var(--color-sidebar-icon);
+  }
+
+  @include mixins.mobile {
+    height: auto;
+    padding: 10px 0;
+
+    &__nav {
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+    }
+
+    &__link {
+      min-width: max-content;
+      min-height: 48px;
+      padding: 0 18px;
+
+      &--active::before {
+        inset: auto 0 0;
+        width: auto;
+        height: 4px;
+      }
+    }
+  }
+}

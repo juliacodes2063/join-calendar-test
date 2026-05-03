@@ -1,0 +1,110 @@
+@use "../../styles/mixins";
+
+.calendar-toolbar {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: minmax(270px, 1fr) auto minmax(270px, 1fr);
+  grid-template-areas:
+    "title label views"
+    "nav label .";
+  align-items: center;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+
+  &__left {
+    display: contents;
+  }
+
+  &__title {
+    grid-area: title;
+    justify-self: start;
+    margin: 0;
+    color: var(--color-text-toolbar);
+    font-size: 20px;
+    font-weight: 500;
+  }
+
+  &__navigation {
+    grid-area: nav;
+    justify-self: start;
+    display: grid;
+  }
+
+  &__views {
+    grid-area: views;
+    justify-self: end;
+  }
+
+  &__navigation,
+  &__views {
+    display: inline-flex;
+    overflow: hidden;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 4px;
+    background: var(--color-surface);
+    box-shadow: 0 2px 6px rgb(56 55 79 / 9%);
+  }
+
+  &__label {
+    grid-area: label;
+    align-self: center;
+    margin: 0;
+    color: var(--color-text-toolbar);
+    font-size: 17px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  button {
+    min-width: 70px;
+    height: 34px;
+    padding: 0 16px;
+    border-right: 1px solid var(--color-border-strong);
+    border-radius: 0;
+    color: var(--color-text-control);
+    background: var(--color-surface);
+    font-size: 13px;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &:hover,
+    &.is-active {
+      color: var(--color-accent);
+      background: var(--color-surface-hover);
+    }
+  }
+
+  @include mixins.tablet {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "title"
+      "views"
+      "label"
+      "nav";
+    align-items: stretch;
+
+    &__views {
+      justify-self: start;
+    }
+  }
+
+  @include mixins.compact-height {
+    gap: 8px 20px;
+    margin-bottom: 12px;
+  }
+
+  @include mixins.mobile {
+    &__navigation,
+    &__views {
+      width: 100%;
+    }
+
+    button {
+      min-width: 0;
+      flex: 1;
+      padding: 0 10px;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+@mixin tablet {
+  @media (max-width: 1100px) {
+    @content;
+  }
+}
+
+@mixin mobile {
+  @media (max-width: 760px) {
+    @content;
+  }
+}
+
+@mixin compact-height {
+  @media (max-height: 820px) {
+    @content;
+  }
+}

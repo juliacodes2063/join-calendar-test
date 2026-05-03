@@ -1,0 +1,53 @@
+@use "../../styles/mixins";
+
+.layout {
+  display: flex;
+
+  flex-direction: column;
+  background: var(--background-layout);
+  overflow: hidden;
+  height: 100vh;
+
+  &__content {
+    display: grid;
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 0;
+    grid-template-columns: 260px minmax(0, 1fr);
+    background: var(--background-layout);
+    overflow: hidden;
+  }
+
+  &__main {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    padding: 32px 72px 40px;
+    background: var(--background-layout);
+    overflow: hidden;
+  }
+
+  @include mixins.tablet {
+    &__main {
+      padding: 28px;
+    }
+  }
+
+  @include mixins.compact-height {
+    &__main {
+      padding-top: 24px;
+      padding-bottom: 24px;
+    }
+  }
+
+  @include mixins.mobile {
+    &__content {
+      grid-template-columns: 1fr;
+    }
+
+    &__main {
+      padding: 20px 16px;
+    }
+  }
+}
